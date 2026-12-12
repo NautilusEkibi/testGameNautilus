@@ -11,6 +11,7 @@ public class DersAkisYoneticisi : MonoBehaviour
     public GameObject asansorPaneli;
     public GameObject katPaneli;
     public GameObject uniteKoridoru;
+    public GameObject dersSecimGeriOku;
     public UniteKoridorYoneticisi uniteKoridorYoneticisi;
     public SahneYonlendirici sahneYonlendirici;
 
@@ -32,6 +33,7 @@ public class DersAkisYoneticisi : MonoBehaviour
         if (asansorPaneli != null) asansorPaneli.SetActive(false);
         if (asansor != null) asansor.SetActive(false);
         if (uniteKoridoru != null) uniteKoridoru.SetActive(false);
+        if (dersSecimGeriOku != null) dersSecimGeriOku.SetActive(true);
         DersBilgisiniGoster(0);
 
         Bagla(ortaokulFenButonu, FenSec);
@@ -86,6 +88,7 @@ public class DersAkisYoneticisi : MonoBehaviour
         if (katPaneli != null) katPaneli.SetActive(false);
         if (asansorPaneli != null) asansorPaneli.SetActive(false);
         if (asansor != null) asansor.SetActive(true);
+        if (dersSecimGeriOku != null) dersSecimGeriOku.SetActive(false);
         DersBilgisiniGoster(DersSecimVerisi.SeciliDers);
         if (girisBilgisi != null) girisBilgisi.SetActive(false);
     }
@@ -120,6 +123,7 @@ public class DersAkisYoneticisi : MonoBehaviour
         if (katPaneli != null) katPaneli.SetActive(false);
         if (asansorPaneli != null) asansorPaneli.SetActive(false);
         if (asansor != null) asansor.SetActive(false);
+        if (dersSecimGeriOku != null) dersSecimGeriOku.SetActive(false);
         if (uniteKoridoru != null) uniteKoridoru.SetActive(true);
         uniteKoridorYoneticisi?.GorselleriGuncelle();
         KapilarinEtkilesiminiGuncelle();
@@ -138,6 +142,7 @@ public class DersAkisYoneticisi : MonoBehaviour
         }
 
         if (!DersSecimVerisi.AltKonuyuSec(kapiNo)) return;
+        CevapKontrolEdici.KonuyaBasla();
         if (sahneYonlendirici != null)
             sahneYonlendirici.AltKonuyuAc(
                 DersSecimVerisi.OrtaokulMu,
@@ -168,6 +173,7 @@ public class DersAkisYoneticisi : MonoBehaviour
         if (katPaneli != null) katPaneli.SetActive(false);
         if (asansorPaneli != null) asansorPaneli.SetActive(false);
         if (asansor != null) asansor.SetActive(false);
+        if (dersSecimGeriOku != null) dersSecimGeriOku.SetActive(true);
         if (uniteKoridoru != null) uniteKoridoru.SetActive(false);
         if (girisBilgisi != null) girisBilgisi.SetActive(true);
 

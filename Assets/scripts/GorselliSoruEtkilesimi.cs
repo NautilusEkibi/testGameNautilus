@@ -12,6 +12,7 @@ public sealed class GorselliSoruEtkilesimi : MonoBehaviour
     private TMP_InputField answerInput;
     private TMP_Text resultText;
     private GameObject answerPanel;
+    private TMP_Text[] questionLabels;
 
     private void Start()
     {
@@ -28,9 +29,59 @@ public sealed class GorselliSoruEtkilesimi : MonoBehaviour
 
         TMP_Text fontSource = canvas.GetComponentInChildren<TMP_Text>(true);
         TMP_FontAsset font = fontSource != null ? fontSource.font : TMP_Settings.defaultFontAsset;
+        CreateQuestionLabels(transform, font);
+        ShowCurrentQuestion();
         CreateCashRegisterButton(transform);
         CreateAnswerPanel(transform, font);
         answerInput.onSubmit.AddListener(_ => CheckAnswer());
+    }
+
+    private void CreateQuestionLabels(Transform parent, TMP_FontAsset font)
+    {
+        questionLabels = new TMP_Text[3];
+        for (int i = 0; i < questionLabels.Length; i++)
+        {
+            Transform slot = parent.Find("Soru " + (i + 1));
+            if (slot == null)
+            {
+                GameObject slotObject = new GameObject("Soru " + (i + 1), typeof(RectTransform));
+                slotObject.transform.SetParent(parent, false);
+                slot = slotObject.transform;
+            }
+
+            RectTransform rect = slot.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0.40f, 0.66f);
+            rect.anchorMax = new Vector2(0.60f, 0.88f);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+
+            TMP_Text label = slot.GetComponent<TMP_Text>();
+            if (label == null) label = slot.gameObject.AddComponent<TextMeshProUGUI>();
+            label.font = font;
+            label.fontSize = 34f;
+            label.fontSizeMin = 20f;
+            label.fontSizeMax = 34f;
+            label.enableAutoSizing = true;
+            label.alignment = TextAlignmentOptions.Center;
+            label.color = new Color(0.12f, 0.12f, 0.12f, 1f);
+            label.raycastTarget = false;
+            label.enableWordWrapping = true;
+            questionLabels[i] = label;
+            slot.gameObject.SetActive(false);
+        }
+    }
+
+    private void ShowCurrentQuestion()
+    {
+        bool questionExists;
+        string question = CevapKontrolEdici.SoruMetniniGetir(out questionExists);
+        int currentIndex = CevapKontrolEdici.SoruNumarasi - 1;
+
+        for (int i = 0; i < questionLabels.Length; i++)
+        {
+            questionLabels[i].text = i == currentIndex && questionExists ? question : string.Empty;
+            questionLabels[i].gameObject.SetActive(i == currentIndex && questionExists);
+        }
     }
 
     private void CreateCashRegisterButton(Transform parent)
@@ -171,16 +222,34 @@ public sealed class GorselliSoruEtkilesimi : MonoBehaviour
 
     private void CheckAnswer()
     {
-        string enteredAnswer = answerInput.text;
         bool answerExists;
-        if (CevapKontrolEdici.CevabiKontrolEt(enteredAnswer, out answerExists))
+        bool topicFinished;
+        bool correct = CevapKontrolEdici.CevabiKontrolEt(
+            answerInput.text, out answerExists, out topicFinished);
+
+        if (!answerExists)
         {
-            answerInput.text = string.Empty;
+            resultText.text = "Bu konu için soru bulunamadı.";
+            return;
+        }
+
+        if (!correct)
+        {
+            resultText.text = "Yanlış cevap, tekrar dene.";
+            answerInput.Select();
+            answerInput.ActivateInputField();
+            return;
+        }
+
+        answerInput.text = string.Empty;
+        if (topicFinished)
+        {
             CevapKontrolEdici.AnaMenuyeDon();
             return;
         }
 
-        resultText.text = answerExists ? "Cevap doğru değil, tekrar dene." : "Bu konuya henüz cevap eklenmedi.";
+        ShowCurrentQuestion();
+        resultText.text = "Doğru! Sıradaki soru.";
         answerInput.Select();
         answerInput.ActivateInputField();
     }

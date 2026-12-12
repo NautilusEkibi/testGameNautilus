@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 067ac447747025541979b6ed8254c941
+guid: de96a4b4843e8104798b6371615c6df6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6301764378457353467
-    second: nautilusLogo_0
+      213: -4178784510901556062
+    second: girisarkaplan_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: nautilusLogo_0
+      name: girisarkaplan_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1200
-        height: 480
+        width: 1344
+        height: 756
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 503d6db9fa2ab88a0800000000000000
-      internalID: -6301764378457353467
+      spriteID: 2aceec2a0a9f106c0800000000000000
+      internalID: -4178784510901556062
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      nautilusLogo_0: -6301764378457353467
+      girisarkaplan_0: -4178784510901556062
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
